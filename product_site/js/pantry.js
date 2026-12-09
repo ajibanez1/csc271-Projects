@@ -111,3 +111,33 @@ if(tipList) {
         c++;
     }
 }
+// recipe object
+function Recipe(name,ingredients, amount, prep, cookTime, servings){
+    this.name=name;
+    this.ingredients=ingredients;
+    this.amount=amount;
+    this.prep=prep;
+    this.cookTime=cookTime;
+    this.servings=servings;
+
+    this.totalTime = function(){return this.prep + this.cookTime;};
+
+    this.calculateAmount= function(servings){return calculateServing(this.amount, this.servings,servings);}
+
+    this.servingInfo = function(){return this.name + " makes " + this.servings + " servings";}
+}
+
+var pizza = new Recipe("Pizza", "flour", 2,20,15,2);
+var grilledCheese = new Recipe("Grilled Cheese","bread",4,5,10,1);
+
+if(document.getElementById("pizzaName")){
+    document.getElementById("pizzaName").textContent=pizza.name;
+    document.getElementById("pizzaIngredients").textContent=pizza.ingredients;
+    document.getElementById("pizzaTime").textContent=pizza.totalTime()+" minutes";
+    document.getElementById("pizzaAmount").textContent=pizza.calculateAmount(4) +" cups";
+
+    document.getElementById("grilledName").textContent=grilledCheese.name;
+    document.getElementById("grilledIngredients").textContent=grilledCheese.ingredients;
+    document.getElementById("grilledTime").textContent=grilledCheese.totalTime()+" minutes";
+    document.getElementById("grilledAmount").textContent=grilledCheese.calculateAmount(4) + " slices";
+}
