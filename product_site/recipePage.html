@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Easy Margherita Pizza Recipe - PantryPal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="PantryPal,  pizza, homemade pizza, easy recipes">
+    <meta name="description" content="Learn how to make homemade Margherita pizza.">
+    <title>Easy  Pizza Recipe - PantryPal</title>
     <link rel="stylesheet" href="css/style.css">
 
-    <meta property="og:title" content="Easy Margherita Pizza Recipe - PantryPal">
-    <meta property="og:description" content="Make homemade Margherita pizza with simple ingredients and step-by-step instructions.">
+    <meta property="og:title" content="Easy  Pizza Recipe - PantryPal">
+    <meta property="og:description" content="Make homemade  pizza with simple ingredients and step-by-step instructions.">
     <meta property="og:image" content="https://ajibanez.rhody.dev/csc271_projects/product_site/images/margheritaPizza.jpg">
     <meta property="og:url" content="https://ajibanez.rhody.dev/csc271_projects/product_site/recipePage.html">
 
@@ -30,6 +33,7 @@
     <a href="homep.html">Home Page</a>
     <a href="recipeResult.html">Recipe Results Page</a>
 </div>
+<div class="content">
 <h1>Recipe page</h1>
 <p>this is where it will take you when you choose a recipe on the recipe result page</p>
 <p>it's going to have the name of the meal, the ingredients that you have, and instructions. You will also be able to favorite them</p>
@@ -80,7 +84,7 @@
 <!--This is just putting a new ingredients list(4 servings) on top of the one I had before just in JS -->
 <!--assigment 11 stuff -->
 <h2 id="recipeName"> Pizza</h2>
-<label>Number of servings</label>
+<label for = "servings">Number of servings</label>
 <input type="number" id="servings" value="2">
 <button id="servingsButton">Update Servings</button>
 <p id="servingsInfo"></p>
@@ -146,7 +150,17 @@
     </tr>
 </table>
 
+    <hr>
 
+    <h2>Pizza Video Tutorial</h2><iframe
+            class="recipe-video"
+            src="https://www.youtube.com/embed/ft97dd4amUI"
+            title="Pizza Recipe Tutorial"
+            width="560"
+            height="315"
+            allowfullscreen>
+    </iframe>
+</div>
 <script src="js/pantry.js"></script>
 
 </body>

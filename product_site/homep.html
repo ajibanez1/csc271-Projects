@@ -3,6 +3,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="PantryPal, easy recipes, ingredients, recipes, cooking">
+    <meta name="description" content="Find easy recipes using ingredients you already have.">
     <title>PantryPal - Ingredient based Recipe Finder</title>
     <link rel="stylesheet" href="css/style.css">
 
@@ -29,25 +32,36 @@
     <a href="recipeResult.html">Result Page</a>
     <a href="recipePage.html">Recipe Page</a>
 </div>
+<div class="content">
 <h1>PantryPal</h1>
 <h1>Find Easy Recipes With Ingredients You Have</h1>
 <hr>
+<!--new form instead of are you hungry survey-->
 
 <h2>Find Recipes: Select the ingredients you have:</h2>
 
-<label><input type="checkbox" id="bread">Bread</label>
-<label><input type="checkbox" id="cheese">Cheese</label>
-<label><input type="checkbox" id="flour">Flour</label>
-<label><input type="checkbox" id="tomatoes">Tomatoes</label>
-<button type="button" id="findRecipe">Find Recipes</button>
+<form id="recipeForm" novalidate>
+    <label><input type="checkbox" id="bread">Bread</label>
+    <label><input type="checkbox" id="cheese">Cheese</label>
+    <label><input type="checkbox" id="flour">Flour</label>
+    <label><input type="checkbox" id="tomatoes">Tomatoes</label>
 
-<p id="recs"></p>
+    <p>
+        <label for="homeServings">Number of servings:</label>
+        <input type="number" id="homeServings" value="2">
+    </p>
+
+    <button type="submit" id="findRecipe">Find Recipes</button>
+
+    <p id="recs" aria-live="polite"></p>
+
+</form>
+
 <h2>Available Recipes</h2>
 <ul id="recipes"></ul>
 <h2>Cooking Tips</h2>
 <ul id = "tips"></ul>
 <hr>
-<div class = "content">
     <h2>Description</h2>
     <p>Do you have ingredients that you aren't using? or are hungry but don't know what to make? well that's where
         <strong>PantryPal</strong> comes into play.
@@ -63,17 +77,7 @@
         <li>Select a meal</li>
         <li>And Start Cooking</li>
     </ol>
-    <hr>
-    <!--little question for user-->
 
-    <p>Are you hungry?</p>
-    <form>
-        <input type="radio" id="Yes" name="hungry?" value="Yes">
-        <label for="Yes">Yes</label><br>
-        <input type="radio" id="No" name="hungry?" value="No">
-        <label for="No">No</label><br>
-        <input type="submit" value="Submit">
-    </form>
     <hr>
     <!--Fun links-->
     <a href="https://www.tasty.co" target="_blank">good recipes</a>

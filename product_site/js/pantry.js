@@ -75,19 +75,44 @@ if(document.getElementById("recipes")) {
     showRecipes();
 }
 
-//Decision tree
-var button = document.getElementById("findRecipe");
+// New form for find recipes on home page
+var recipeForm = document.getElementById("recipeForm");
+var servingForm = document.getElementById("homeServings");
+var recommendationForm = document.getElementById("recs");
+if (recipeForm) {
+    //focus
+    servingForm.addEventListener("focus", function (){
+        recommendationForm.textContent = "Enter amount of servings";
+        recommendationForm.style.color = "black";
+    });
+    //blur
+    servingForm.addEventListener("blur", function (){
+        var serv = Number(servingForm.value);
+        if(serv <= 0 ||!Number.isInteger(serv)){
+            recommendationForm.textContent = "Please enter a real number";
+            recommendationForm.style.color = "red";
+        }
+        else{recommendationForm.textContent = "";}
+    });
+    //submit
+    recipeForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var serv = Number(servingForm.value);
+        if(serv <= 0 || !Number.isInteger(serv)){
+            recommendationForm.textContent = "Please enter a real number";
+            recommendationForm.style.color = "red";
+        }
+        else{
+            var hasbread = document.getElementById("bread").checked;
+            var hascheese = document.getElementById("cheese").checked;
+            var hasflour = document.getElementById("flour").checked;
+            var hastomatoe = document.getElementById("tomatoes").checked;
 
-if (button) {
-    button.addEventListener("click", function () {
-        var hasbread = document.getElementById("bread").checked;
-        var hascheese = document.getElementById("cheese").checked;
-        var hasflour = document.getElementById("flour").checked;
-        var hastomatoe = document.getElementById("tomatoes").checked;
-
-        var message = recipeRecommendation(hasbread, hascheese, hasflour, hastomatoe);
-        document.getElementById("recs").textContent = message;
-    })
+            var message = recipeRecommendation(hasbread, hascheese, hasflour, hastomatoe);
+            recommendationForm.textContent = message+ "- Servings " + serv;
+            recommendationForm.style.color = "black";
+        }
+    });
 }
 
 //Node
@@ -126,7 +151,7 @@ function Recipe(name,ingredients, amount, prep, cookTime, servings){
 
     this.servingInfo = function(){return this.name + " makes " + this.servings + " servings";}
 }
-
+//objects for pizza and grilled cheese
 var pizza = new Recipe("Pizza", "flour", 2,20,15,2);
 var grilledCheese = new Recipe("Grilled Cheese","bread",4,5,10,1);
 
